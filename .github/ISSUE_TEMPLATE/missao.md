@@ -1,5 +1,3 @@
-# missao
-
 ---
 name: Missão
 about: Trabalho rastreável do BPI
