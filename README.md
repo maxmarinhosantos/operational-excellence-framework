@@ -8,9 +8,9 @@ Orienta a melhoria contínua e a redução de desperdícios na operação. Ajuda
 
 PDCA aplicado, oito desperdícios Lean com ações, DMAIC explicado por problema, racional transparente da calculadora de ganho e rituais de melhoria.
 
-## Estado e escopo
+## Escopo
 
-Versão `fase2-v1`: conteúdo metodológico completo da Fase 2 sobre a estrutura da Fase 1. Calculadora de ganho: Fase 3, ainda sem funcionamento. O checklist interativo de desperdícios também pertence à Fase 3. Sem formulários, coleta ou armazenamento de dados. Os sites da Fase 1 estão publicados; a publicação desta atualização depende de revisão e da operadora.
+Versão `fase3-v1`: conteúdo metodológico e ferramentas interativas locais. As respostas ficam apenas na página, sem envio ou persistência. Recarregar a página limpa os campos.
 
 ## Como navegar e executar localmente
 
@@ -20,9 +20,10 @@ Abra `index.html` no navegador; não há instalação ou build. Use a navegaçã
 
 - `index.html`: conteúdo metodológico e estrutura semântica em PT-BR.
 - `styles.css`: identidade marinho → teal, layout responsivo e foco de teclado.
+- `app.js`: lógica local dos interativos, sem coleta de dados.
 - `README.md`: escopo e instruções autossuficientes.
 
-HTML e CSS puros, sem dependências externas, backend, autenticação ou banco. Publique somente estes arquivos na raiz do respectivo repositório.
+HTML, CSS e JavaScript puros, sem dependências externas, backend, autenticação ou banco. Publique somente estes arquivos na raiz do respectivo repositório.
 
 ## Aplicação publicada
 
@@ -36,8 +37,8 @@ https://maxmarinhosantos.github.io/bpm-framework/
 
 ## Limites editoriais e técnicos
 
-Exemplos genéricos, sem dados ou casos de empresas reais, números de desempenho inventados ou percentuais prometidos. Cenários de ganho precisam dos dados do usuário e de verificação. Nenhuma divulgação ou integração com LinkedIn faz parte desta versão.
+Exemplos genéricos, sem dados ou casos de empresas reais, números de desempenho inventados ou percentuais prometidos. Cenários de ganho precisam dos dados do usuário e de verificação.
 
-## Revisão
+## Verificação de uso
 
-Revise o conteúdo e os links deste repositório; confira navegação por teclado, celular e desktop antes de publicar uma atualização. Esta versão deve passar pelo Revisor e pela validação visual da operadora. O conteúdo público não depende de documentos internos de entrega.
+Confira os dados de entrada e confronte as orientações com evidências do processo. As ferramentas apoiam a investigação e não certificam maturidade nem garantem resultados.
