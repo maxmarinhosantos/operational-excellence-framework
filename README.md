@@ -2,44 +2,42 @@
 
 ## Problema que resolve
 
-Oferece uma estrutura didática para organizar o entendimento de processos e melhorias, evitando começar por ferramentas sem clareza do trabalho e de seu objetivo.
+Orienta a melhoria contínua e a redução de desperdícios na operação. Ajuda a investigar causas, testar mudanças e sustentar resultados com indicadores e aprendizado, sem prometer ganhos.
 
 ## Método em resumo
 
-Observe o trabalho. Investigue causas. Aprenda com cada melhoria. As seções desta versão são: PDCA, Desperdícios Lean, DMAIC, Calculadora de ganho, Rituais de melhoria.
+PDCA aplicado, oito desperdícios Lean com ações, DMAIC explicado por problema, racional transparente da calculadora de ganho e rituais de melhoria.
 
 ## Estado e escopo
 
-Entrega `fase1-v1`, Fase 1: esqueleto navegável com orientações breves. Conteúdo metodológico completo é Fase 2. Diagnósticos, preenchimento de fichas e calculadora, quando aplicáveis, pertencem à Fase 3 e não estão operacionais. Publicação e divulgação dependem de revisão e autorização posteriores. Não há formulários, coleta de dados ou promessas de resultado.
+Versão `fase2-v1`: conteúdo metodológico completo da Fase 2 sobre a estrutura da Fase 1. Calculadora de ganho: Fase 3, ainda sem funcionamento. O checklist interativo de desperdícios também pertence à Fase 3. Sem formulários, coleta ou armazenamento de dados. Os sites da Fase 1 estão publicados; a publicação desta atualização depende de revisão e da operadora.
 
 ## Como navegar e executar localmente
 
-Abra `index.html` diretamente no navegador, inclusive sem conexão. Use os links do cabeçalho para acessar cada seção. A tecla Tab percorre os links; o primeiro atalho leva ao conteúdo. O bloco “Como usar” abre pelo controle nativo do navegador.
-
-Não é necessário instalar dependências, executar build ou iniciar servidor. Opcionalmente, com Python já instalado, execute `python3 -m http.server 8000 --bind 127.0.0.1` dentro desta pasta e abra `http://127.0.0.1:8000/`. Encerre com Ctrl+C.
+Abra `index.html` no navegador; não há instalação ou build. Use a navegação para percorrer as seções. Tab acessa os links e o atalho para o conteúdo; o bloco “Como usar” utiliza o controle nativo do navegador. O conteúdo e os estilos locais funcionam sem conexão; acessar o framework complementar publicado exige rede.
 
 ## Organização dos arquivos
 
-- `index.html`: estrutura semântica, navegação e conteúdo introdutório em PT-BR.
-- `styles.css`: identidade marinho → teal, layout móvel e desktop e estados de foco.
-- `README.md`: documentação desta entrega.
+- `index.html`: conteúdo metodológico e estrutura semântica em PT-BR.
+- `styles.css`: identidade marinho → teal, layout responsivo e foco de teclado.
+- `README.md`: escopo e instruções autossuficientes.
 
-HTML e CSS puros; JavaScript não é necessário nesta fase. Sem bibliotecas, fontes externas, fotos, backend, autenticação ou banco de dados. Cada pasta pode ser usada como raiz de seu próprio repositório.
+HTML e CSS puros, sem dependências externas, backend, autenticação ou banco. Publique somente estes arquivos na raiz do respectivo repositório.
 
-## Endereço previsto da aplicação
+## Aplicação publicada
 
 https://maxmarinhosantos.github.io/operational-excellence-framework/
 
-Endereço **previsto**, sem publicação confirmada. `styles.css` e âncoras usam caminhos relativos compatíveis com a raiz deste repositório no GitHub Pages. A referência ao framework irmão usa o endereço HTTPS previsto, para funcionar também quando cada repositório for publicado separadamente; não foi tratada como página já disponível.
+Âncoras e `styles.css` usam links relativos. O link irmão no rodapé usa `../bpm-framework/`, compatível com os repositórios GitHub Pages sob o mesmo domínio; ao abrir somente esta pasta localmente, use o endereço público abaixo para consultar o complementar.
 
 ## Framework complementar
 
-https://maxmarinhosantos.github.io/bpm-framework/ — endereço previsto. Para consultar o irmão localmente, abra a pasta `bpm-framework/` incluída no pacote de entrega; o link do rodapé aponta ao endereço futuro.
+https://maxmarinhosantos.github.io/bpm-framework/
 
 ## Limites editoriais e técnicos
 
-Exemplos genéricos, sem casos ou dados de empresas reais. Sem números de desempenho inventados. Não foram acrescentados links de perfil ou autoria sem fonte confirmada. A identidade não depende de recursos de rede. Esta entrega não autoriza push, publicação, mudanças de rede ou fases posteriores.
+Exemplos genéricos, sem dados ou casos de empresas reais, números de desempenho inventados ou percentuais prometidos. Cenários de ganho precisam dos dados do usuário e de verificação. Nenhuma divulgação ou integração com LinkedIn faz parte desta versão.
 
 ## Revisão
 
-Consulte `ENTREGA.md` na raiz do pacote para inventário, revisão e evidências de verificação. Depois da extração isolada desta pasta, este README continua suficiente para executar e navegar pelo site.
+Revise o conteúdo e os links deste repositório; confira navegação por teclado, celular e desktop antes de publicar uma atualização. Esta versão deve passar pelo Revisor e pela validação visual da operadora. O conteúdo público não depende de documentos internos de entrega.
