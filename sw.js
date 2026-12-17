@@ -1,6 +1,6 @@
 'use strict';
 /* App shell offline: cache-first com atualizacao em segundo plano (stale-while-revalidate). */
-const CACHE = 'opex-shell-v1';
+const CACHE = 'opex-shell-v2';
 const ASSETS = [
   './',
   'index.html',
