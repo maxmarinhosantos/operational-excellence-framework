@@ -77,3 +77,33 @@ summary:hover{background:var(--paper)}summary>.chevron{position:absolute;right:1
 .stepper .mobile-node .node{position:relative;z-index:1;background:var(--surface)}
 .stepper .mobile-node[aria-expanded=true] .node{background:var(--accent);border-color:var(--accent);color:#fff}
 }
+
+/* App shell mobile (PWA): barra inferior, telas, gaveta de ajuda e acao fixa.
+   Tudo vive em <=699px e sob html.app (classe posta pelo app-shell.js);
+   no desktop — ou sem JS — a pagina renderiza exatamente como antes. */
+.app-tabbar{display:none}
+.sheet-backdrop{display:none}
+@media(max-width:699px){
+html.app body{padding-bottom:calc(57px + env(safe-area-inset-bottom))}
+html.app body.sheet-open{overflow:hidden}
+html.app .section-nav{display:none}
+html.app main>section:not([hidden]){animation:screenin 180ms ease-out}
+@keyframes screenin{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+html.app .app-tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -4px 16px #14283c0f;padding-bottom:env(safe-area-inset-bottom)}
+html.app .app-tabbar button{flex:1;flex-direction:column;gap:2px;border:0;border-radius:0;background:transparent;height:56px;padding:5px 2px 3px;font-size:11px;line-height:1.2;font-weight:600;color:var(--muted)}
+html.app .app-tabbar button:hover{background:transparent}
+html.app .app-tabbar button:active{background:var(--paper)}
+html.app .app-tabbar button .i{width:44px;height:28px;padding:2px 10px;border-radius:999px}
+html.app .app-tabbar button[aria-current="page"]{color:var(--accent)}
+html.app .app-tabbar button[aria-current="page"] .i{background:var(--accent-soft)}
+html.app .tool{padding-bottom:110px}
+html.app .tool form .buttons{position:fixed;left:0;right:0;bottom:calc(57px + env(safe-area-inset-bottom));z-index:55;margin:0;padding:10px 20px;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 20px #14283c14;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:8px}
+html.app .tool form .buttons>button{width:auto}
+html.app .tool form .buttons [data-prev]{order:0;background:transparent;border:1px solid var(--line)}
+html.app .tool form .buttons [data-next]{flex:1;min-width:0}
+html.app .tool form .buttons .quiet{width:auto;align-self:center}
+html.app .sheet-backdrop{display:block;position:fixed;inset:0;z-index:65;background:#0b1f3a66}
+html.app .sheet-backdrop[hidden]{display:none!important}
+html.app .tip{position:fixed!important;left:0!important;right:0;top:auto!important;bottom:0;width:100%!important;max-width:100%!important;max-height:min(82dvh,640px);overflow-y:auto;margin:0;border-radius:16px 16px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));z-index:70;box-shadow:0 -12px 32px #14283c33;animation:sheetup 220ms ease-out}
+@keyframes sheetup{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+}
