@@ -292,3 +292,93 @@ html.app .stepper>.tablist{display:none}
 html.app button.help{width:36px;height:36px;min-height:36px;font-size:15px}
 html.app .tabs>.tablist{flex-wrap:wrap;overflow-x:visible}
 html.app .tabs>.tablist button{flex:1 1 30%;white-space:normal;text-align:center}
+
+/* --- Fluxo guiado: resultado em etapas + captura (convite) + painel ao vivo compacto --- */
+.result-head{margin:0 0 4px}
+.result-status{font-weight:700;color:var(--ink);margin:0 0 8px}
+.result-progress{margin:0 0 20px}
+.result-stage>h3:first-child{margin-top:0}
+.result-stage .priority{margin:0}
+.result-nav{display:flex;gap:12px;margin-top:24px}
+.result-nav [data-rnext]{margin-left:auto;background:var(--accent);color:#fff;border-color:var(--accent)}
+.result-nav [data-rnext]:hover{background:var(--accent-strong)}
+.result-lede{font-size:18px}
+.result-points{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.result-points li{display:flex;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
+.result-ex{color:var(--muted);font-size:14px}
+html.app .result-head,html.app .result-nav{display:none}
+.lead-form{display:grid;gap:8px;margin-top:12px}
+.lead-field{display:block;position:relative}
+.lead-field>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lead-field input{width:100%;height:46px;padding:10px 12px;border:1px solid #adbdca;border-radius:8px;background:white;color:var(--ink);font-size:16px}
+.lead-invite{margin:0}
+.lead-hint{font-size:13px;color:var(--muted);margin:0}
+.lead-consent{font-size:12.5px;color:var(--muted);margin:0;line-height:1.45}
+.lead-error{font-size:13px;color:var(--warn);margin:0}
+.lead-error:empty{display:none}
+.lead-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.lead-actions .quiet{background:transparent;border:0;color:var(--muted);font-size:14px;text-decoration:underline;min-height:44px}
+@media(min-width:1000px){
+.tool-layout{grid-template-columns:1fr;gap:20px}
+.live{position:static;padding:16px 20px}
+.live summary{min-height:32px}
+.live #live-content{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;margin-top:8px}
+.live #live-content p{margin:4px 0}
+.live #live-content h4{margin:4px 0}
+.live #live-content .segments{flex:1 1 180px;margin:8px 0}
+}
+html.app [data-check-revise]{display:none}
+.result-stage .compact{margin-bottom:12px}
+
+/* --- Prova (autor), ponte entre guias, dinheiro e folha de impressao --- */
+.author-proof{font-size:15px}
+.proof-strip{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+.cross-rec{margin-top:12px;background:var(--accent-soft);border-radius:10px;padding:14px 16px}
+.cross-rec p{margin:0 0 10px}
+.cross-rec p:last-child{margin-bottom:0}
+.money-line{background:var(--accent-soft);border-radius:10px;padding:12px 16px}
+#money-preview{font-size:15px;color:var(--ink)}
+#print-sheet{display:none}
+@media print{
+@page{size:A4;margin:14mm}
+html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+body>*:not(#print-sheet){display:none!important}
+#print-sheet{display:block!important;color:#14283c;font-size:14px;line-height:1.55}
+#print-sheet h1{font-size:23px;margin:0 0 2px;color:#112b42}
+#print-sheet h2{font-size:16px;margin:16px 0 6px;color:#112b42}
+#print-sheet p{margin:0 0 8px;max-width:none}
+#print-sheet ul,#print-sheet ol{margin:4px 0 8px;padding-left:20px}
+#print-sheet li{margin:3px 0}
+#print-sheet .ps-meta{color:#5a6b7a;font-size:12.5px}
+#print-sheet .ps-foot{margin-top:22px;border-top:1px solid #ccd6dd;padding-top:8px;font-size:12.5px;color:#5a6b7a}
+}
+
+/* Captura no celular: etapa compacta para caber no palco sem rolar */
+html.app .result-stage>h3{margin-bottom:8px}
+html.app .lead-invite{font-size:14.5px;line-height:1.5}
+html.app .lead-form{gap:6px;margin-top:8px}
+html.app .lead-field input{height:40px}
+html.app .lead-hint{font-size:12.5px}
+html.app .lead-consent{font-size:11.5px;line-height:1.4}
+html.app .lead-actions{flex-wrap:nowrap}
+html.app .lead-actions .lead-send{flex:1;min-width:0}
+
+/* Ajustes de altura no celular */
+.help>span{display:block;line-height:1}
+html.app .callout{font-size:13.5px;line-height:1.5;padding:12px 14px}
+html.app #calculadora .field input{height:42px}
+html.app #calculadora .choice{min-height:40px;padding:8px 12px}
+html.app #calculadora progress{margin:8px 0 10px}
+
+.help{line-height:1}
+.help>span{font-size:14px;line-height:.9}
+html.app button.help{width:44px;height:44px;min-height:44px}
+html.app .help:before{display:none}
+html.app .lead-field input{height:38px}
+html.app .lead-invite{line-height:1.45}
+html.app .result-stage>h3{margin-bottom:6px}
+html.app .lead-form{gap:5px}
+html.app .lead-actions{margin-top:0}
+html.app .metric{padding:14px}
+html.app .bars>div{margin:6px 0}
+html.app .lead-consent{font-size:11px;line-height:1.35}

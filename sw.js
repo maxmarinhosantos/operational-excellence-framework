@@ -8,6 +8,7 @@ const ASSETS = [
   'app.js',
   'ui.js',
   'app-shell.js',
+  'leads.js',
   'manifest.webmanifest',
   'assets/InterVariable.woff2',
   'assets/max.png',

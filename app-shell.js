@@ -279,6 +279,8 @@ function build() {
   move(checkOut, deck);
   move(invitation, deck);
   addClass(invitation, 'app-pg');
+  const privNote = document.querySelector('#ferramenta > p.privacy');
+  if (privNote) invitation.appendChild(privNote);
   let resPager = null;
   function unwrap(out) {
     $$(':scope > .app-pg', out).forEach(pg => {
@@ -294,28 +296,54 @@ function build() {
       grid.hidden = false;
     }
   }
+  function stagePages(out) {
+    /* resultado em etapas guiadas: uma pagina por .result-stage; demais filhos vao com a etapa vizinha */
+    const kids = [...out.children];
+    if (!kids.some(el => el.classList.contains('result-stage'))) return null;
+    const stray = kids.find(el => el.classList.contains('lead-extra'));
+    const lastStage = [...kids].reverse().find(el => el.classList.contains('result-stage'));
+    if (stray && lastStage) lastStage.appendChild(stray);
+    const pages = [];
+    let cur = null; const pending = [];
+    kids.forEach(el => {
+      if (el.classList.contains('result-stage')) {
+        cur = rawPg(out, pending.splice(0).concat(el)); pages.push(cur);
+        const extra = el.querySelector(':scope > .lead-extra');
+        if (extra) { cur = rawPg(out, [extra]); pages.push(cur); }
+      } else if (cur) cur.appendChild(el);
+      else pending.push(el);
+    });
+    if (pending.length && pages.length) pending.forEach(n => pages[pages.length - 1].appendChild(n));
+    return pages;
+  }
   function buildGanhoPages() {
     normalizeGanho();
-    const grid = ganhoOut.querySelector('.metric-grid');
-    const arts = grid ? [...grid.children] : [];
-    const callout = ganhoOut.querySelector(':scope > p.callout');
-    const buttons = ganhoOut.querySelector(':scope > .buttons');
-    const pages = arts.map(a => rawPg(ganhoOut, [a]));
-    pages.push(rawPg(ganhoOut, [callout, buttons]));
-    setH(grid, true);
+    let pages = stagePages(ganhoOut);
+    if (!pages) {
+      const grid = ganhoOut.querySelector('.metric-grid');
+      const arts = grid ? [...grid.children] : [];
+      const callout = ganhoOut.querySelector(':scope > p.callout');
+      const buttons = ganhoOut.querySelector(':scope > .buttons');
+      pages = arts.map(a => rawPg(ganhoOut, [a]));
+      pages.push(rawPg(ganhoOut, [callout, buttons]));
+      setH(grid, true);
+    }
     pages.push(invitation);
     if (!resPager) resPager = makePager(res, pages);
     else resPager.setPages(pages);
   }
   function buildCheckPages() {
     unwrap(checkOut);
-    const pages = [];
-    [...checkOut.children].forEach(el => {
-      if (el.classList.contains('compact-grid')) {
-        [...el.children].forEach(a => pages.push(rawPg(checkOut, [a])));
-        setH(el, true);
-      } else pages.push(rawPg(checkOut, [el]));
-    });
+    let pages = stagePages(checkOut);
+    if (!pages) {
+      pages = [];
+      [...checkOut.children].forEach(el => {
+        if (el.classList.contains('compact-grid')) {
+          [...el.children].forEach(a => pages.push(rawPg(checkOut, [a])));
+          setH(el, true);
+        } else pages.push(rawPg(checkOut, [el]));
+      });
+    }
     pages.push(invitation);
     if (!resPager) resPager = makePager(res, pages);
     else resPager.setPages(pages);
